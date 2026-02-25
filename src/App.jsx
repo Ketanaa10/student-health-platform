@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { FaHeartbeat, FaBookOpen, FaBrain, FaRobot, FaSignOutAlt } from "react-icons/fa";
+import { FaSignOutAlt, FaBookOpen, FaRobot } from "react-icons/fa";
 import "./index.css";
-import img from "./assets/img.jpg";
-
-
+import img from "./assets/sample.png";
 function App() {
   /* -------------------- STATES -------------------- */
   const [currentUser, setCurrentUser] = useState(
@@ -45,46 +43,41 @@ function App() {
 
   const [programs, setPrograms] = useState([
     {
-      name: "Mindful Breathing Workshop",
-      start: "2025-11-10",
+      name: "Breathing techniques Workshop",
+      start: "2026-01-10",
       description: "Learn grounding and deep breathing techniques."
     },
     {
-      name: "Yoga for Mental Clarity",
-      start: "2025-11-15",
-      description: "Gentle yoga to reduce anxiety and increase focus."
+      name: "Yoga ",
+      start: "2026-02-15",
+      description: "Gentle yoga to physical fitness reduce anxiety and increase focus."
     },
     {
-      name: "Nutrition for Brain Health",
-      start: "2025-11-20",
+      name: "Nutrition for wellbeing",
+      start: "2026-01-20",
       description: "Understand how food influences mood and energy."
     },
     {
       name: "Overcoming Exam Stress",
-      start: "2025-12-01",
+      start: "2026-01-01",
       description: "Improve emotional resilience before exams."
     }
   ]);
 
   const [articles, setArticles] = useState([
-    {
-      title: "How to Reduce Exam Stress",
-      content: "Simple techniques to manage pressure and stay calm.",
-      link: "https://www.ucl.ac.uk/news/2017/apr/7-tips-help-you-cope-exam-stress"
-    },
-    {
-      title: "Improve Your Sleep Naturally",
-      content: "Sleep cycles, habits, and science-backed tips.",
+     {
+      title: "Fix Your Sleep Cycles",
+      content: "Sleep cycles and habits.",
       link: "https://www.sleepfoundation.org/sleep-hygiene"
     },
     {
       title: "Benefits of Meditation",
-      content: "How meditation improves your mind and body.",
+      content: "How meditation helps improving your physical health and mental health.",
       link: "https://www.mindful.org/meditation/mindfulness-getting-started/"
     },
     {
-      title: "Healthy Eating for Students",
-      content: "Nutrition tips for focus, energy, and mood.",
+      title: "Healthy Eating ",
+      content: "Nutrition tips for students to stay energized and focused.",
       link: "https://www.nhs.uk/live-well/eat-well/food-and-drinks-for-studying/"
     }
   ]);
@@ -99,7 +92,7 @@ function App() {
   };
    
   /* -------------------- CHATBOT SCRIPT -------------------- */
-  /*useEffect(() => {
+  useEffect(() => {
     if (activeSection === "chat") {
       const existing = document.getElementById("noupe-script");
       if (existing) return;
@@ -111,7 +104,7 @@ function App() {
       script.async = true;
       document.body.appendChild(script);
     }
-  }, [activeSection]);*/
+  }, [activeSection]);
 
   /* -------------------- SIGNUP -------------------- */
   const handleSignup = (e) => {
@@ -138,7 +131,7 @@ function App() {
     users.push(newUser);
     localStorage.setItem("users", JSON.stringify(users));
 
-    alert("Account created! Please login.");
+    alert("Account created successfully! Please login.");
     setIsSignup(false);
   };
 
@@ -258,23 +251,22 @@ function App() {
     <div>
       {/* HEADER */}
       <header>
-        <h1>
-          <FaHeartbeat /> Mental Vision <FaBrain />
+        <h1 className="logo-title">
+            <span className="logo-emoji">🍃</span> MindBloom <span className="logo-emoji">🧘🏻‍♀️ 🌸</span>
         </h1>
-
         {currentUser && (
           <nav>
             <button onClick={() => setActiveSection("home")}>Home</button>
-            <button onClick={() => setActiveSection("sessions")}>Sessions</button>
+            <button onClick={() => setActiveSection("sessions")}>Slots</button>
             <button onClick={() => setActiveSection("articles")}>Articles</button>
 
             {/* STUDENT ONLY NAV */}
             {currentUser.role === "student" && (
               <>
-                <button onClick={() => setActiveSection("progress")}>Progress</button>
-                <button onClick={() => setActiveSection("support")}>Support</button>
-                <button onClick={() => setActiveSection("chat")}>Chat AI</button>
-                <button onClick={() => setActiveSection("games")}>Stress Free Games</button>
+                <button onClick={() => setActiveSection("progress")}>Status</button>
+                <button onClick={() => setActiveSection("support")}>Assistance</button>
+                <button onClick={() => setActiveSection("chat")}>Ask Me Anything</button>
+                <button onClick={() => setActiveSection("games")}>Play & Unwind</button>
                 {/* <button onClick={() => setActiveSection("quiz")}>Wellness Quiz</button> */}
               </>
             )}
@@ -287,7 +279,7 @@ function App() {
             {currentUser.role === "admin" && (
               <>
                 <button onClick={() => setActiveSection("admin")}>Admin</button>
-                <button onClick={() => setActiveSection("feedbacks")}>Feedbacks</button>
+                <button onClick={() => setActiveSection("feedbacks")}>Suggestions</button>
               </>
             )}
 
@@ -307,7 +299,7 @@ function App() {
             </div>
 
             <div className="auth-right">
-              <h2 className="auth-title">{isSignup ? "Create Account ✨" : "Login"}</h2>
+              <h2 className="auth-title">{isSignup ? "Create Account 👤➕" : "Login"}</h2>
 
               <form onSubmit={isSignup ? handleSignup : handleLogin} className="auth-form">
                 <label>Username</label>
@@ -373,7 +365,7 @@ function App() {
       {/* SESSIONS */}
       {currentUser && activeSection === "sessions" && (
         <section>
-          <h2 className="page-title">Sessions 💡</h2>
+          <h2 className="page-title">SCHEDULING HOURS 📝</h2>
 
           {programs.map((p, i) => (
             <div key={i} className="card">
@@ -393,7 +385,7 @@ function App() {
       {currentUser && activeSection === "articles" && (
         <section>
           <h2 className="page-title">
-            <FaBookOpen /> Wellness Articles
+            <FaBookOpen /> ARTICLES
           </h2>
 
           {articles.map((a, i) => (
@@ -415,7 +407,7 @@ function App() {
       {/* PROGRESS (STUDENT ONLY) */}
       {currentUser && currentUser.role === "student" && activeSection === "progress" && (
         <section>
-          <h2 className="page-title">My Progress 🌟</h2>
+          <h2 className="page-title">My Progress 📊</h2>
 
           {currentUser.joinedPrograms.length === 0 && <p>No sessions joined yet.</p>}
 
@@ -477,7 +469,7 @@ function App() {
       {/* SUPPORT (STUDENT) */}
       {currentUser && currentUser.role === "student" && activeSection === "support" && (
         <section>
-          <h2 className="page-title">Support 💌</h2>
+          <h2 className="page-title">FEED BACK 💌</h2>
 
           <form onSubmit={handleSupport}>
             <textarea
@@ -494,11 +486,11 @@ function App() {
       {/* CHAT AI (STUDENT) */}
 {currentUser && currentUser.role === "student" && activeSection === "chat" && (
   <section className="chat-ai-container">
-    <div className="chat-ai-hero">
+    <div className="chat-ai companion">
       <h2>
-        <FaRobot /> Wellness AI Companion
+        <FaRobot /> WELLNESS AI PATNER
       </h2>
-      <p>Your personal mental wellness assistant 🤖💚</p>
+      <p> Your personal mental wellness bot 🤖💚</p>
     </div>
 
     <div id="chatBox">
@@ -507,10 +499,10 @@ function App() {
           Hi 👋 I’m your Wellness AI. How are you feeling today?
         </div>
         <div className="msg user">
-          I feel stressed about exams.
+          I feel stressed about academic pressure.
         </div>
         <div className="msg bot">
-          That’s completely okay 💚 Exams can feel overwhelming.  
+          That’s completely okay, Exams can feel overwhelming.  
           Try taking 3 deep breaths right now 🌿
         </div>
         <div className="msg user">
@@ -518,7 +510,7 @@ function App() {
         </div>
         <div className="msg bot">
           I’m glad 😊  
-          Would you like a quick breathing exercise or a study tip?
+          Would you like a quick breathing exercise?
         </div>
       </div>
 
